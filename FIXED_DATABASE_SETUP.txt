@@ -1,0 +1,37 @@
+ASEMS DATABASE / LOCAL TEST FIX
+
+1. This package is configured for the included Docker PostgreSQL service.
+   Database: asems
+   User: asems
+   Password: asems_password
+   Port: 5432
+
+2. Start PostgreSQL from the PROJECT ROOT:
+   docker compose up -d
+
+3. Backend:
+   cd backend
+   npm install
+   npm run db:generate
+   npm run db:migrate
+   npm run db:seed
+   npm run dev
+
+4. Frontend (second terminal):
+   cd frontend
+   npm install
+   npm run dev
+
+5. Open:
+   http://localhost:5173
+
+6. Local staff test accounts:
+   admin / Admin@12345
+   y.behare / Officer@12345
+
+IMPORTANT:
+- If you are using a separately installed PostgreSQL server in pgAdmin instead of Docker,
+  edit backend/.env DATABASE_URL to match that server's real username/password.
+- The 401 /auth/me message before login is expected. The frontend has been adjusted so
+  an unauthenticated public page does not attempt a pointless refresh when no session exists.
+- Change all local passwords and JWT secrets before production use.
